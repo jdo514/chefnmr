@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "notes": "Transcribed from the working run_stageA_smoke.sh supplied 2026-11-04. One model and one guidance per job. 'experimental' is a SYNTHETIC reference input, not experimental NMR. run_seeded_stageA.py initializes RNGs; verify repeatability because ChefNMR may reseed internally.",
+  "steps": [
+    {
+      "label": "Stage A exact-source preflight",
+      "cwd": "{repo_root}",
+      "argv": [
+        "{repo_root}/venv/bin/python", "{repo_root}/launch/chefnmr_shared_monitor_v1/run_seeded_stageA.py",
+        "--seed", "{seed}", "--script", "{repo_root}/launch/chefnmr_stageA/run_structure_identification_stageA.py",
+        "--base", "{repo_root}",
+        "--dataset", "{dataset_name}={dataset_dir}",
+        "--checkpoint", "{model_label}={checkpoint}",
+        "--limit", "{limit}",
+        "--modes", "experimental,zero",
+        "--atom-orders", "shuffled",
+        "--candidates", "{n_candidates}",
+        "--steps", "{diffusion_steps}",
+        "--preflight"
+      ]
+    },
+    {
+      "label": "Stage A sample molecular graphs",
+      "cwd": "{repo_root}",
+      "argv": [
+        "{repo_root}/venv/bin/python", "{repo_root}/launch/chefnmr_shared_monitor_v1/run_seeded_stageA.py",
+        "--seed", "{seed}", "--script", "{repo_root}/launch/chefnmr_stageA/run_structure_identification_stageA.py",
+        "--base", "{repo_root}",
+        "--dataset", "{dataset_name}={dataset_dir}",
+        "--checkpoint", "{model_label}={checkpoint}",
+        "--limit", "{limit}",
+        "--modes", "experimental,zero",
+        "--atom-orders", "shuffled",
+        "--candidates", "{n_candidates}",
+        "--steps", "{diffusion_steps}",
+        "--guidance", "{guidance_cli}",
+        "--output", "{outdir}/guidance{guidance_cli}",
+        "--save-coordinates"
+      ]
+    },
+    {
+      "label": "Stage A graph reconstruction metrics",
+      "cwd": "{repo_root}",
+      "argv": [
+        "{repo_root}/venv/bin/python", "{repo_root}/launch/chefnmr_stageA/compare_stageA.py",
+        "--candidates", "{outdir}/guidance{guidance_cli}/candidates.csv",
+        "--output", "{outdir}/analysis_guidance{guidance_cli}"
+      ]
+    }
+  ],
+  "summary_files": ["{outdir}/analysis_guidance{guidance_cli}/stageA_summary.csv"]
+}

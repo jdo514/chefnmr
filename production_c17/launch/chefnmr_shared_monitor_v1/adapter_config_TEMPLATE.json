@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "notes": "Copy exact flags from the ALREADY-VERIFIED launch/chefnmr_stageA/run_stageA_smoke.sh and run_structure_identification_stageA.py. This template deliberately fails until filled.",
+  "steps": [
+    {
+      "label": "Stage A sampling",
+      "cwd": "{repo_root}",
+      "argv": [
+        "{repo_root}/venv/bin/python",
+        "{repo_root}/launch/chefnmr_stageA/run_structure_identification_stageA.py",
+        "__FILL_VALIDATED_CLI_FLAGS__",
+        "{checkpoint}",
+        "{outdir}",
+        "{model_label}",
+        "{seed}"
+      ]
+    },
+    {
+      "label": "Stage A chemistry metrics",
+      "cwd": "{repo_root}",
+      "argv": [
+        "{repo_root}/venv/bin/python",
+        "{repo_root}/launch/chefnmr_stageA/compare_stageA.py",
+        "__FILL_VALIDATED_ANALYSIS_CLI_FLAGS__",
+        "{outdir}"
+      ]
+    }
+  ],
+  "summary_files": [
+    "{outdir}/analysis_guidance2/stageA_summary.csv"
+  ]
+}

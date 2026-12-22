@@ -1,0 +1,37 @@
+{
+  "augmented_additional_candidate_dirs": [
+    "logs/extended_augmented_disjoint_continuation_20261124"
+  ],
+  "augmented_dir": "logs/extended_augmented_disjoint_staged_v34_20261030",
+  "dynamic_target_tolerance_steps": 20000,
+  "finalize_after_overshoot_steps": 25000,
+  "interval_minutes": 10,
+  "labels": {
+    "C10": 10,
+    "C11": 11,
+    "C12": 12,
+    "C13": 13,
+    "C14": 14,
+    "C15": 15,
+    "C16": 16,
+    "C17": 17,
+    "C18": 18,
+    "C3": 3,
+    "C4": 4,
+    "C5": 5,
+    "C6": 6,
+    "C7": 7,
+    "C8": 8,
+    "C9": 9
+  },
+  "max_reference_step_gap": 25000,
+  "minimum_checkpoint_bytes": 100000000,
+  "minimum_source_age_seconds": 120,
+  "reference_additional_candidate_dirs": [
+    "logs/reference_only_disjoint_continuation_20261124",
+    "logs/reference_only_disjoint_recovery_20261128"
+  ],
+  "reference_dir": "logs/reference_only_disjoint_production_20261104",
+  "schema_version": 1,
+  "step_spacing": 580000
+}
